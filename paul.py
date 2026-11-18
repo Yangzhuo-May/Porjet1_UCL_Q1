@@ -66,7 +66,15 @@ ddu[n-1] = acceleration(u[n-1], du[n-1]) if abs(u[n-1]) < a else ddu[n-2]
 
 # on ne garde que la partie calculée
 t, u, du, ddu = t[:n], u[:n], du[:n], ddu[:n]
-v = -b * np.sqrt(1 - u**2 / a**2)   # exo 3 annexe H2, première ligne
+v = -b * np.sqrt(np.maximum(1.0 - u**2 / a**2, 0.0))   # exo 3 annexe H2, première ligne
+
+val = np.maximum(1.0 - u**2 / a**2, 1e-6)
+s_val = np.sqrt(val)
+v_prime = (b * u) / (a**2 * s_val)
+v_second = b / (a**2 * s_val**3)
+
+dv = v_prime * du
+ddv = v_second * (du**2) + v_prime * ddu
 
 # passage aux coordonnées réelles (x horizontal depuis l'ancrage haut, y = altitude)
 x = d / 2 - (u * np.cos(alpha) - v * np.sin(alpha))
@@ -83,31 +91,44 @@ else:
          f"(position finale u = {u[-1]:.2f} m)")
 
 #----------graphiques--------------
-plt.figure(figsize=(10, 9))
+plt.figure(figsize=(10, 12))
 
 # trajectoire réelle de la cabine
-plt.subplot(3, 1, 1)
+plt.subplot(4, 1, 1)
 plt.plot(x, y, color="b", label="Trajectoire")
 plt.plot([0, d], [h1, h2], "ko", label="Ancrages")
-plt.title("Simulation du système de câble")
-plt.xlabel("Distance horizontale x (m)")
-plt.ylabel("Altitude y (m)")
+plt.title("Simulation du système de câble & Cinématique de v")
+plt.xlabel("x (m)")
+plt.ylabel("y (m)")
+plt.grid(True)
 plt.legend()
 
 # position u au cours du temps
-plt.subplot(3, 1, 2)
+plt.subplot(4, 1, 2)
 plt.plot(t, u, color="b", label="Position u(t)")
 plt.plot(t, v, color="r", label="Position v(t)")
-plt.axhline(u_eq, color="gray", linestyle="--", label="Équilibre")
+plt.axhline(u_eq, color="gray", linestyle="--", label="Équilibre u")
 plt.xlabel("Temps (s)")
-plt.ylabel("u (m)")
+plt.ylabel("Positions (m)")
+plt.grid(True)
 plt.legend()
 
 # vitesse au cours du temps
-plt.subplot(3, 1, 3)
-plt.plot(t, du, color="r", label="Vitesse u'(t)")
+plt.subplot(4, 1, 3)
+plt.plot(t, du, color="b", label="Vitesse u'(t)")
+plt.plot(t, dv, color="r", label="Vitesse v'(t)")
 plt.xlabel("Temps (s)")
-plt.ylabel("u' (m/s)")
+plt.ylabel("Vitesses (m/s)")
+plt.grid(True)
 plt.legend()
+
+plt.subplot(4, 1, 4)
+plt.plot(t, ddu, color="b", label="Accélération u''(t)")
+plt.plot(t, ddv, color="r", label="Accélération v''(t)")
+plt.xlabel("Temps (s)")
+plt.ylabel("Accélérations (m/s²)")
+plt.grid(True)
+plt.legend()
+
 plt.tight_layout()
 plt.show()
