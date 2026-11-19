@@ -91,10 +91,11 @@ else:
          f"(position finale u = {u[-1]:.2f} m)")
 
 #----------graphiques--------------
-plt.figure(figsize=(10, 12))
+# plt.figure(figsize=(10, 12))
+plt.figure(figsize=(10, 15))
 
 # trajectoire réelle de la cabine
-plt.subplot(4, 1, 1)
+plt.subplot(5, 1, 1)
 plt.plot(x, y, color="b", label="Trajectoire")
 plt.plot([0, d], [h1, h2], "ko", label="Ancrages")
 plt.title("Simulation du système de câble & Cinématique de v")
@@ -104,7 +105,7 @@ plt.grid(True)
 plt.legend()
 
 # position u au cours du temps
-plt.subplot(4, 1, 2)
+plt.subplot(5, 1, 2)
 plt.plot(t, u, color="b", label="Position u(t)")
 plt.plot(t, v, color="r", label="Position v(t)")
 plt.axhline(u_eq, color="gray", linestyle="--", label="Équilibre u")
@@ -114,7 +115,7 @@ plt.grid(True)
 plt.legend()
 
 # vitesse au cours du temps
-plt.subplot(4, 1, 3)
+plt.subplot(5, 1, 3)
 plt.plot(t, du, color="b", label="Vitesse u'(t)")
 plt.plot(t, dv, color="r", label="Vitesse v'(t)")
 plt.xlabel("Temps (s)")
@@ -122,11 +123,19 @@ plt.ylabel("Vitesses (m/s)")
 plt.grid(True)
 plt.legend()
 
-plt.subplot(4, 1, 4)
+plt.subplot(5, 1, 4)
 plt.plot(t, ddu, color="b", label="Accélération u''(t)")
 plt.plot(t, ddv, color="r", label="Accélération v''(t)")
 plt.xlabel("Temps (s)")
 plt.ylabel("Accélérations (m/s²)")
+plt.grid(True)
+plt.legend()
+
+plt.subplot(5, 1, 5)
+plt.plot(t, x, color="b", label="x(t)")
+plt.plot(t, y, color="r", label="y(t)")
+plt.xlabel("Temps (s)")
+plt.ylabel("Coordonnées x, y (m)")
 plt.grid(True)
 plt.legend()
 
