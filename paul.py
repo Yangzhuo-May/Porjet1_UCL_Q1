@@ -21,7 +21,7 @@ b = np.sqrt((L**2 - f**2) / 4)  # demi petit axe
 c = f / 2                       # les ancrages (foyers) sont en u = +c (haut) et u = -c (bas)
 
 #-----tableau temps-----
-end = 20
+end = 5
 step = 0.01
 t = np.arange(0, end, step)
 

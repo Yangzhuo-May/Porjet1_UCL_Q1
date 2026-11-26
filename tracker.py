@@ -3,7 +3,7 @@ import numpy as np
 from scipy.signal import savgol_filter
 
 data = np.genfromtxt(
-    "data/tracker_test_3.csv",
+    "data/test_1126.csv",
     skip_header=2,
     delimiter=None,
     usecols=(0, 1, 2),  
